@@ -1,61 +1,61 @@
-CEM-7: A Population Simulation Model
+# CEM 0.1: Advanced Demographic & Economic Evolutionary Model
 
-CEM-7 simulates humanity's population over 200 years under a hypothetical stress scenario: a rapid cultural shift where natural reproduction declines. It models the interplay between this shift, the rise of Assisted Reproductive Technologies (ART), and critical economic/social feedback loops.
+CEM 0.1 is an advanced simulation framework designed to explore long-term demographic trajectories and their systemic consequences. It evolves from the CEM-7 model into a full-featured desktop application with an improved Age-Cohort Component Model (ACCM) and flexible driver integration.
 
-The model's key feature is its dynamic feedback system:
+## Core Components
 
-Economic Cascade: Population decline weakens the economy, which in turn suppresses the rollout of expensive ART.
+1. **Age-Cohort Component Model (ACCM)**: Moving beyond simple growth rates, CEM 0.1 tracks 101 distinct age cohorts, allowing for realistic modeling of aging societies and dependency ratios.
+2. **Modular Drivers**:
+   - **Cultural Shift (H)**: Logistic modeling of demographic-impacting social trends.
+   - **Technology Adoption (ART)**: Time-series forecasting of reproductive technology efficacy.
+   - **Economic Feedback**: Dynamic scaling of technology and social services based on labor force stability.
 
-Social Aversion: A visible demographic crisis can slow the underlying cultural shift.
+## Key Features
 
-This allows the model to explore complex, non-linear "death spiral" or "stabilization" scenarios. ## Quickstart
+- **Advanced Demographic Engine**: Implements the Age-Cohort Component Model (ACCM), tracking population by single-year age groups (0-100+).
+- **Economic Integration**: Models the link between demographic shifts, labor force participation, and economic health.
+- **Flexible Driver System**: Easily define and modify factors that influence fertility, mortality, and technology adoption.
+- **Desktop GUI**: A user-friendly interface built with Tkinter and Matplotlib for real-time simulation and visualization.
+- **Statistical Analysis**: Track key indicators like dependency ratios, labor force size, and economic cascades.
 
-1. Installation
+## Quickstart
+
+### Installation
+
+Ensure you have the required dependencies:
+```bash
 pip install numpy pandas matplotlib statsmodels
+```
 
-2. Run a Default Simulation
+### Running the Application
 
-Execute the script directly to run the baseline scenario (500 simulations):
+To launch the desktop interface:
+```bash
+python -m cem_0_1.main
+```
 
-python cem7.py
+## How It Works
 
+1.  **Demographic Transitions**: Every year, the model applies age-specific mortality rates and advances each cohort.
+2.  **Fertility Modeling**: Births are calculated based on age-specific fertility rates, modified by cultural factors (H-factor) and technological solutions (ART).
+3.  **Economic Feedback**: The labor force (ages 18-65) drives economic health. Rapid population decline or high dependency ratios can trigger economic stress, which in turn reduces the effectiveness of technological interventions.
+4.  **Drivers**:
+    - **H-Factor**: Models cultural shifts using a logistic growth curve.
+    - **Economic Driver**: Monitors population growth and adjusts economic health.
+    - **Technology Driver**: Simulates the rollout of ART, influenced by the economy.
 
-This will run the model and generate a multi-panel plot visualizing the results.
+## Configuration
 
-Customizing a Simulation
+In the GUI sidebar, you can adjust:
+- **Initial Population**: Starting world population.
+- **Simulation Years**: Duration of the simulation.
+- **H-Midpoint/Growth**: Control the timing and speed of cultural shifts.
+- **Economic Sensitivity**: How strongly the economy reacts to population decline.
+- **Technology Growth**: The rate of ART development.
 
-The most efficient way to use the model is to modify the SimulationConfig object inside the if __name__ == "__main__": block of cem7.py.
+## Vision
 
-This lets you test different hypotheses without altering the core simulation logic.
+To provide a robust tool for researchers and policymakers to visualize the complex interplay between culture, technology, and the economy in an aging world.
 
-Example: "Techno-Optimist" Scenario
-
-Edit the main block to create a new config:
-
-if __name__ == "__main__":
-    # Create a custom config for this run
-    techno_optimist_config = SimulationConfig(
-        base_compliance=0.95,      # Higher ART adoption
-        h_midpoint_year=100        # Slower cultural shift
-    )
-    
-    # Initialize the model with the custom config and run
-    model = DemographicModel(techno_optimist_config, AIForecaster())
-    results_df = model.run_simulation()
-    plot_results(results_df, techno_optimist_config)
-
-Key Parameters to Modify
-
-base_compliance: How readily couples adopt ART (0.0 to 1.0).
-
-h_midpoint_year: The speed of the cultural shift (a higher number is a slower shift).
-
-economic_decline_rate: How sensitive the economy is to population loss.
-
-crisis_aversion_strength: How strongly society reacts to a visible population crisis.
-
-Interpreting the Output
-
-Population Plot: The main result. Shows the median trajectory and the 10th-90th percentile uncertainty range.
-
-Subplots: Use the other plots (Effective Tech, Economic Health, etc.) to understand the drivers of the population trend. A sharp drop in Effective Tech indicates an economic cascade was a primary factor.
+---
+*Developed as part of the CEM Evolution Project.*
